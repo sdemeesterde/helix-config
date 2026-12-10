@@ -36,6 +36,16 @@ name = "tsx"
 formatter = { command = 'prettier', args = ["--parser", "typescript"] }
 auto-format = true
 
+[[language]]
+name = "javascript"
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+auto-format = true
+
+[[language]]
+name = "jsx"
+formatter = { command = "prettier", args = ["--parser", "babel"] }
+auto-format = true
+
 [language-server.typescript-language-server]
 command = "typescript-language-server"
 
@@ -81,3 +91,17 @@ formatter = { command = "ruff", args = [
   "%{buffer_name}",
   "-",
 ] }
+
+[language-server.clangd]
+command = "clangd"
+args = ["--fallback-style=LLVM"]
+
+[language-server.clangd.config]
+fallbackFlags = ["-std=c++17"]
+
+[[language]]
+name = "cpp"
+auto-format = true
+formatter = { command = "clang-format" }
+indent = { tab-width = 2, unit = "  " }
+language-servers = ["clangd"]
